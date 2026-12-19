@@ -1,0 +1,35 @@
+
+managed implementation in class zbp_i_leave_request unique;
+strict ( 2 );
+
+define behavior for ZI_LEAVE_REQUEST
+persistent table zleave_requesta1
+lock master
+authorization master ( instance )
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( readonly ) RequestId, Status;
+
+  determination SetPendingStatus on modify
+  {
+    create;
+  }
+
+  action approve result [1] $self;
+  action reject result [1] $self;
+
+  mapping for zleave_requesta1
+  {
+    RequestId = request_id;
+    EmpId     = emp_id;
+    LeaveType = leave_type;
+    FromDate  = from_date;
+    ToDate    = to_date;
+    NoOfDays  = no_of_days;
+    Reason    = reason;
+    Status    = status;
+  }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Student Management Service'
+define service ZUI_STUDENT_43A1 {
+  expose ZC_student43a1 as student;
+}
